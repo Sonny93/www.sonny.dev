@@ -5,3 +5,6 @@ onlyBuiltDependencies:
   - esbuild
 overrides:
   '@types/node': '24'
+
+minimumReleaseAgeExclude:
+  - '@minimalstuff/*'
