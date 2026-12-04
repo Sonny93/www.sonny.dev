@@ -36,7 +36,7 @@ export default defineConfig({
 		},
 	},
 	integrations: [
-		unocss(),
+		unocss({ inspector: false }),
 		sitemap({
 			filter: (pageUrl) => pageUrl !== LOCALE_REDIRECT_PAGE_URL,
 			serialize(sitemapItem) {
