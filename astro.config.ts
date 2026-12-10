@@ -5,7 +5,8 @@ import unocss from 'unocss/astro';
 import { DEFAULT_LOCALE, LOCALES } from '#i18n/ui.ts';
 import { readPostLastModifiedDates } from '#scripts/read_post_last_modified_dates.ts';
 
-const DEV_SERVER_PORT = 3333;
+const DEFAULT_DEV_SERVER_PORT = 3333;
+const DEV_SERVER_PORT = Number(process.env.PORT) || DEFAULT_DEV_SERVER_PORT;
 const DEV_HOST = '0.0.0.0';
 const SITE_URL = 'https://www.sonny.dev';
 const LOCALE_REDIRECT_PAGE_URL = `${SITE_URL}/`;

@@ -1,0 +1,4 @@
+run = "pnpm dev"
+
+[web]
+port = "PORT"
