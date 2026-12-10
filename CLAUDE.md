@@ -6,6 +6,10 @@ Personal portfolio and blog, built with Astro.
 
 - `pnpm check`.
 
+## Changelog
+
+- A change visitors notice adds a line in plain language under `## [Unreleased]` in `CHANGELOG.md`, in the same commit; refactors, tests and tooling add none. An empty section makes `pnpm release` fail.
+
 ## Gotchas
 
 - Astro: a conditional named-slot child (`{condition && <X slot="head" />}`) silently drops the other children of that slot. Wrap every head contribution of a page in a single `<Fragment slot="head">`, and check the output in `dist/` when touching `page_layout.astro` or `base_layout.astro`.
