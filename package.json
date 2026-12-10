@@ -2,6 +2,7 @@
 	"name": "portfolio",
 	"version": "3.2.1",
 	"private": true,
+	"description": "My portfolio and blog, in English and French, built with Astro and UnoCSS",
 	"license": "UNLICENSED",
 	"type": "module",
 	"imports": {

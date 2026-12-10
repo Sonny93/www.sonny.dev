@@ -1,54 +1,63 @@
 # Portfolio
 
-Personal portfolio and blog — [www.sonny.dev](https://www.sonny.dev).
+My portfolio and blog, in English and French, built with Astro and UnoCSS:
+[www.sonny.dev](https://www.sonny.dev).
 
-## Stack
+## Run locally
 
-- [Astro](https://astro.build) — static output, `en`/`fr` i18n routing, Markdown content collections
-- [UnoCSS](https://unocss.dev) for styling
-- [oxlint](https://oxc.rs) / [oxfmt](https://oxc.rs) for linting and formatting
-- [Playwright](https://playwright.dev) + [sharp](https://sharp.pixelplumbing.com) to auto-generate project screenshots
-- [Knip](https://knip.dev) to catch unused files, exports and dependencies
+You need Node, in the version pinned in [`.mise.toml`](.mise.toml), and pnpm.
 
-## Project structure
-
-```
-src/
-  components/   UI components (navigation, posts, projects, timeline)
-  content/      Markdown blog posts (src/content/posts/{en,fr})
-  data/         Static content: projects, experiences, formations
-  i18n/         Locale strings and helpers
-  layouts/      Page layouts
-  lib/          Small pure helpers
-  pages/        File-based routes, under [locale]/ for i18n
-  scripts/      Client-side scripts loaded via <script src>
-scripts/        Build-time Node scripts (not shipped to the browser)
+```bash
+pnpm install
+pnpm dev
 ```
 
-## Commands
+The site is then on <http://localhost:3333>.
 
-| Command                            | Action                                                     |
-| ---------------------------------- | ---------------------------------------------------------- |
-| `pnpm dev`                         | Start local dev server                                     |
-| `pnpm build`                       | Build static site to `dist/`                               |
-| `pnpm preview`                     | Preview the production build                               |
-| `pnpm check`                       | Lint + format check + typecheck                            |
-| `pnpm knip`                        | Report unused files/exports/dependencies                   |
-| `pnpm screenshots:install-browser` | One-time: install the Chromium build for Playwright        |
-| `pnpm screenshots:generate`        | Screenshot each project's site into `public/projects/`     |
+## Verify
 
-## Project thumbnails
+```bash
+pnpm check
+```
 
-Project cards on `/projects` show a screenshot of each project's site, or a
-hand-made image. `scripts/generate-project-screenshots.ts` drives headless
-Chromium (dark color scheme forced) against every project's `url` (or
-`documentationUrl` when there is no `url`) in `src/data/projects.ts`, converts
-the screenshot to WebP, and saves it to `public/projects/`. Projects with
-`hasCustomThumbnail` keep their own image. A project with no thumbnail file
-shows `public/projects/placeholder.svg`. Re-run `pnpm screenshots:generate`
-whenever a project's site changes.
+The other commands are the scripts of [`package.json`](package.json).
 
-## Deploy
+## Update project thumbnails
 
-Deployed to GitHub Pages on every published release (or manually via
-_workflow_dispatch_) — see [DEPLOY.md](./DEPLOY.md).
+Each project of [`src/data/projects.ts`](src/data/projects.ts) shows an image
+from `public/projects/`. To take the screenshots again after a project's site
+changed, install the browser once (it installs system packages, so it may ask
+for your password):
+
+```bash
+pnpm screenshots:install-browser
+```
+
+Then:
+
+```bash
+pnpm screenshots:generate
+```
+
+This overwrites the screenshot of every project that has a `url` or a
+`documentationUrl`: commit only the ones you meant to change. A project with
+`hasCustomThumbnail` keeps its hand-made image, and a project with no image
+shows a placeholder.
+
+## Generate social images for blog posts
+
+After adding a post, or changing its title, tags or publication date, generate
+its Open Graph image and commit the result in `public/og/posts/`:
+
+```bash
+pnpm og:generate
+```
+
+It needs the same browser as the screenshots. A post without its own image is
+shared with the default one.
+
+## More
+
+- [Deploy](DEPLOY.md)
+- [Changelog](CHANGELOG.md)
+- [Issues](https://github.com/Sonny93/www.sonny.dev/issues)
