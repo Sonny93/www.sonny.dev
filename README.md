@@ -35,18 +35,18 @@ scripts/        Build-time Node scripts (not shipped to the browser)
 | `pnpm check`                       | Lint + format check + typecheck                            |
 | `pnpm knip`                        | Report unused files/exports/dependencies                   |
 | `pnpm screenshots:install-browser` | One-time: install the Chromium build for Playwright        |
-| `pnpm screenshots:generate`        | Screenshot each project's live URL into `public/projects/` |
+| `pnpm screenshots:generate`        | Screenshot each project's site into `public/projects/`     |
 
 ## Project thumbnails
 
-Project cards on `/projects` show a screenshot of each project's live site.
-`scripts/generate-project-screenshots.ts` drives headless Chromium (dark
-color scheme forced) against every project's `url` in `src/data/projects.ts`,
-converts the screenshot to WebP, and saves it to `public/projects/`. Projects
-with no `url`, or whose page fails to load (non-2xx response), fall back to
-`public/projects/placeholder.svg` automatically — no manual bookkeeping
-required. Re-run `pnpm screenshots:generate` whenever a project's site
-changes.
+Project cards on `/projects` show a screenshot of each project's site, or a
+hand-made image. `scripts/generate-project-screenshots.ts` drives headless
+Chromium (dark color scheme forced) against every project's `url` (or
+`documentationUrl` when there is no `url`) in `src/data/projects.ts`, converts
+the screenshot to WebP, and saves it to `public/projects/`. Projects with
+`hasCustomThumbnail` keep their own image. A project with no thumbnail file
+shows `public/projects/placeholder.svg`. Re-run `pnpm screenshots:generate`
+whenever a project's site changes.
 
 ## Deploy
 
