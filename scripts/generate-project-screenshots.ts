@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium, type Browser } from 'playwright';
+import { chromium, type Browser, type Page } from 'playwright';
 import sharp from 'sharp';
 
 import { projects, type Project } from '#data/projects.ts';
@@ -19,6 +19,13 @@ const SCREENSHOT_VIEWPORT = {
 const NAVIGATION_TIMEOUT_MS = 15_000;
 const RENDER_SETTLE_DELAY_MS = 1_000;
 const WEBP_QUALITY = 80;
+
+async function dismissOverlay(page: Page, buttonName: string): Promise<void> {
+	await page
+		.getByRole('button', { name: buttonName })
+		.click({ timeout: NAVIGATION_TIMEOUT_MS });
+	await page.mouse.move(0, 0);
+}
 
 async function screenshotProject(
 	browser: Browser,
@@ -48,6 +55,10 @@ async function screenshotProject(
 
 		if (response && !response.ok()) {
 			throw new Error(`page responded with status ${response.status()}`);
+		}
+
+		if (project.screenshotDismissButton) {
+			await dismissOverlay(page, project.screenshotDismissButton);
 		}
 
 		await page.waitForTimeout(RENDER_SETTLE_DELAY_MS);

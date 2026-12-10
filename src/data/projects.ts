@@ -9,6 +9,7 @@ export type Project = {
 	readonly languages: readonly string[];
 	readonly thumbnailUrl: string;
 	readonly hasCustomThumbnail?: boolean;
+	readonly screenshotDismissButton?: string;
 	readonly url?: string;
 	readonly documentationUrl?: string;
 	readonly githubUrl?: string;
@@ -41,8 +42,14 @@ export const projects: readonly Project[] = [
 		url: 'https://minimalstuff.github.io/ui',
 		githubUrl: 'https://github.com/minimalstuff/ui',
 		content: {
-			fr: { description: 'UI kit pour mes projets' },
-			en: { description: 'UI kit for my projects' },
+			fr: {
+				description:
+					"Librairie React configurable, riche en composants pour mobile et desktop, avec l'accessibilité au cœur.",
+			},
+			en: {
+				description:
+					'A configurable React library packed with components for mobile and desktop, with accessibility at its core.',
+			},
 		},
 	},
 	{
@@ -84,6 +91,7 @@ export const projects: readonly Project[] = [
 		name: 'Takumi',
 		url: 'https://takumi.sonnydata.fr/',
 		thumbnailUrl: 'takumi.webp',
+		screenshotDismissButton: 'Got it',
 		languages: ['Adonis', 'Inertia', 'React', 'Tailwind CSS'],
 		content: {
 			fr: { description: 'UI alternative à Anilist' },
