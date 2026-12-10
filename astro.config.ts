@@ -2,8 +2,8 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import unocss from 'unocss/astro';
 
-import { readPostLastModifiedDates } from './scripts/read_post_last_modified_dates.js';
-import { DEFAULT_LOCALE, LOCALES } from './src/i18n/ui.js';
+import { DEFAULT_LOCALE, LOCALES } from '#i18n/ui.ts';
+import { readPostLastModifiedDates } from '#scripts/read_post_last_modified_dates.ts';
 
 const DEV_SERVER_PORT = 3333;
 const DEV_HOST = '0.0.0.0';

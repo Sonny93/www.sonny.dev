@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatPublishedDate } from './format_date';
+import { formatPublishedDate } from '#lib/format_date.ts';
 
 const PUBLISHED_AT = new Date('2024-02-29T00:00:00.000Z');
 

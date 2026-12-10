@@ -6,8 +6,8 @@ import {
 	presetWind4,
 } from 'unocss';
 
-import { socialLinks } from './src/constants/socials.js';
-import { TAG_COLOR_PALETTE } from './src/lib/tag_colors.js';
+import { socialLinks } from '#constants/socials.ts';
+import { TAG_COLOR_PALETTE } from '#lib/tag_colors.ts';
 
 const titleCommonStyles = {
 	'font-weight': 'unset',

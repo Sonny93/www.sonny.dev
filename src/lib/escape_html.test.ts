@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { escapeHtml } from './escape_html';
+import { escapeHtml } from '#lib/escape_html.ts';
 
 describe('escapeHtml', () => {
 	it('should neutralise a tag so it cannot open an element', () => {

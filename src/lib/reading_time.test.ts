@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { estimateReadingTimeMinutes } from './reading_time';
+import { estimateReadingTimeMinutes } from '#lib/reading_time.ts';
 
 function buildWords(wordCount: number): string {
 	return Array.from({ length: wordCount }, () => 'word').join(' ');

@@ -1,7 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 
-import SectionTitle from './section_title.astro';
+import SectionTitle from '#components/section_title.astro';
 
 async function renderTitle(props: {
 	title: string;

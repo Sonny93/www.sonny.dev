@@ -1,4 +1,4 @@
-import type { Locale } from '../i18n/ui';
+import type { Locale } from '#i18n/ui.ts';
 
 type IsoDateString = string;
 

@@ -4,13 +4,13 @@ import { fileURLToPath } from 'node:url';
 import { chromium, type Browser } from 'playwright';
 import sharp from 'sharp';
 
-import { SITE_NAME } from '../src/constants/site.ts';
-import { escapeHtml } from '../src/lib/escape_html.ts';
-import { postOpenGraphImageName } from '../src/lib/open_graph_image.ts';
+import { SITE_NAME } from '#constants/site.ts';
+import { escapeHtml } from '#lib/escape_html.ts';
+import { postOpenGraphImageName } from '#lib/open_graph_image.ts';
 import {
 	readPostFrontmatters,
 	type PostFrontmatter,
-} from './read_post_frontmatters.ts';
+} from '#scripts/read_post_frontmatters.ts';
 
 const OUTPUT_DIRECTORY = fileURLToPath(
 	new URL('../public/og/posts/', import.meta.url)

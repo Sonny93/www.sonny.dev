@@ -1,4 +1,4 @@
-import { ROUTES, type RoutePath } from '../constants/routes';
+import { ROUTES, type RoutePath } from '#constants/routes.ts';
 
 function withoutTrailingSlash(pathname: string): string {
 	return pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;

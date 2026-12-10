@@ -1,7 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 
-import JsonLd from './json_ld.astro';
+import JsonLd from '#components/seo/json_ld.astro';
 
 async function renderSchema(
 	schema: Readonly<Record<string, unknown>>

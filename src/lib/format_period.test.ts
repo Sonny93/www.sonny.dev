@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatPeriod } from './format_period';
+import { formatPeriod } from '#lib/format_period.ts';
 
 describe('formatPeriod', () => {
 	it('should join both bounds with a dash', () => {

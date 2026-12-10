@@ -5,7 +5,7 @@ import {
 	buildBreadcrumbSchema,
 	buildHomeSchema,
 	type BreadcrumbTrailItem,
-} from './structured_data';
+} from '#lib/structured_data.ts';
 
 const SITE_URL = new URL('https://www.sonny.dev');
 const PERSON_ID = 'https://www.sonny.dev/#person';

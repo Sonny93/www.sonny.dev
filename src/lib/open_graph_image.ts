@@ -1,4 +1,4 @@
-import type { Locale } from '../i18n/ui';
+import type { Locale } from '#i18n/ui.ts';
 
 const POSTS_IMAGE_DIRECTORY = '/og/posts/';
 

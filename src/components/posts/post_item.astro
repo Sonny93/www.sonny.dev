@@ -1,12 +1,12 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 
-import { ROUTES } from '../../constants/routes';
-import { localizedUrl } from '../../lib/localized_url';
-import { getTagColorClasses } from '../../lib/tag_colors';
-import { formatPublishedDate } from '../../lib/format_date';
-import { resolveLocale, useTranslations } from '../../i18n/ui';
-import { estimateReadingTimeMinutes } from '../../lib/reading_time';
+import { ROUTES } from '#constants/routes.ts';
+import { localizedUrl } from '#lib/localized_url.ts';
+import { getTagColorClasses } from '#lib/tag_colors.ts';
+import { formatPublishedDate } from '#lib/format_date.ts';
+import { resolveLocale, useTranslations } from '#i18n/ui.ts';
+import { estimateReadingTimeMinutes } from '#lib/reading_time.ts';
 
 type Props = {
 	post: CollectionEntry<'posts'>;

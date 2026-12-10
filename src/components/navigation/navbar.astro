@@ -1,10 +1,10 @@
 ---
-import { ROUTES } from '../../constants/routes';
-import LocaleSwitcher from '../locale_switcher.astro';
-import NavigationLinks from './navigation_links.astro';
-import { localizedUrl } from '../../lib/localized_url';
-import { isRouteActive } from '../../lib/is_route_active';
-import { resolveLocale, useTranslations } from '../../i18n/ui';
+import { ROUTES } from '#constants/routes.ts';
+import LocaleSwitcher from '#components/locale_switcher.astro';
+import NavigationLinks from '#components/navigation/navigation_links.astro';
+import { localizedUrl } from '#lib/localized_url.ts';
+import { isRouteActive } from '#lib/is_route_active.ts';
+import { resolveLocale, useTranslations } from '#i18n/ui.ts';
 
 const locale = resolveLocale(Astro.currentLocale);
 const translate = useTranslations(locale);

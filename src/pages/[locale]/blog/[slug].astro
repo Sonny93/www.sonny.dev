@@ -1,28 +1,28 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 
-import { ROUTES } from '../../../constants/routes';
-import { getPublishedPosts } from '../../../lib/posts';
-import { localizedUrl } from '../../../lib/localized_url';
-import JsonLd from '../../../components/seo/json_ld.astro';
-import PageLayout from '../../../layouts/page_layout.astro';
-import { formatPublishedDate } from '../../../lib/format_date';
-import SectionTitle from '../../../components/section_title.astro';
-import ArticleMeta from '../../../components/seo/article_meta.astro';
-import { estimateReadingTimeMinutes } from '../../../lib/reading_time';
-import Breadcrumb from '../../../components/navigation/breadcrumb.astro';
-import { LOCALES, resolveLocale, useTranslations } from '../../../i18n/ui';
-import { readGeneratedOgImageNames } from '../../../../scripts/read_generated_og_image_names';
+import { ROUTES } from '#constants/routes.ts';
+import { getPublishedPosts } from '#lib/posts.ts';
+import { localizedUrl } from '#lib/localized_url.ts';
+import JsonLd from '#components/seo/json_ld.astro';
+import PageLayout from '#layouts/page_layout.astro';
+import { formatPublishedDate } from '#lib/format_date.ts';
+import SectionTitle from '#components/section_title.astro';
+import ArticleMeta from '#components/seo/article_meta.astro';
+import { estimateReadingTimeMinutes } from '#lib/reading_time.ts';
+import Breadcrumb from '#components/navigation/breadcrumb.astro';
+import { LOCALES, resolveLocale, useTranslations } from '#i18n/ui.ts';
+import { readGeneratedOgImageNames } from '#scripts/read_generated_og_image_names.ts';
 import {
 	resolveOpenGraphImagePath,
 	resolvePostOpenGraphImagePath,
-} from '../../../lib/open_graph_image';
+} from '#lib/open_graph_image.ts';
 import {
 	buildArticleSchema,
 	buildBreadcrumbSchema,
 	type BreadcrumbTrailItem,
 	type JsonLdSchema,
-} from '../../../lib/structured_data';
+} from '#lib/structured_data.ts';
 
 export async function getStaticPaths() {
 	const [postsByLocale, generatedImageNames] = await Promise.all([

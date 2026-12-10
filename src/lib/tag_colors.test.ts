@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getTagColorClasses, TAG_COLOR_PALETTE } from './tag_colors';
+import { getTagColorClasses, TAG_COLOR_PALETTE } from '#lib/tag_colors.ts';
 
 describe('getTagColorClasses', () => {
 	it('should always return a colour from the palette', () => {

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium, type Browser } from 'playwright';
 import sharp from 'sharp';
 
-import { projects, type Project } from '../src/data/projects.ts';
+import { projects, type Project } from '#data/projects.ts';
 
 const OUTPUT_DIRECTORY = fileURLToPath(
 	new URL('../public/projects/', import.meta.url)

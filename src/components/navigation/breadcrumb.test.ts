@@ -1,8 +1,8 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 
-import type { BreadcrumbTrailItem } from '../../lib/structured_data';
-import Breadcrumb from './breadcrumb.astro';
+import Breadcrumb from '#components/navigation/breadcrumb.astro';
+import type { BreadcrumbTrailItem } from '#lib/structured_data.ts';
 
 const TRAIL: readonly BreadcrumbTrailItem[] = [
 	{ kind: 'ancestor', name: 'Home', url: '/en/' },

@@ -1,7 +1,7 @@
 import {
 	readPostFrontmatters,
 	type PostFrontmatter,
-} from './read_post_frontmatters.js';
+} from '#scripts/read_post_frontmatters.ts';
 
 function mostRecent(firstDate: Date, secondDate: Date): Date {
 	return firstDate > secondDate ? firstDate : secondDate;

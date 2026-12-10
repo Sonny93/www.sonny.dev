@@ -1,9 +1,9 @@
 ---
-import { getPublishedPosts } from '../../../lib/posts';
-import PageLayout from '../../../layouts/page_layout.astro';
-import PostList from '../../../components/posts/post_list.astro';
-import SectionTitle from '../../../components/section_title.astro';
-import { LOCALES, resolveLocale, useTranslations } from '../../../i18n/ui';
+import { getPublishedPosts } from '#lib/posts.ts';
+import PageLayout from '#layouts/page_layout.astro';
+import PostList from '#components/posts/post_list.astro';
+import SectionTitle from '#components/section_title.astro';
+import { LOCALES, resolveLocale, useTranslations } from '#i18n/ui.ts';
 
 export function getStaticPaths() {
 	return LOCALES.map((locale) => ({ params: { locale } }));

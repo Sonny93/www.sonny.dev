@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-import type { Locale } from '../i18n/ui';
+import type { Locale } from '#i18n/ui.ts';
 
 type Post = CollectionEntry<'posts'>;
 

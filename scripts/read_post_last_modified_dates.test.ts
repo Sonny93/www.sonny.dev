@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import type { PostFrontmatter } from './read_post_frontmatters.js';
-import { buildLastModifiedDates } from './read_post_last_modified_dates.js';
+import type { PostFrontmatter } from '#scripts/read_post_frontmatters.ts';
+import { buildLastModifiedDates } from '#scripts/read_post_last_modified_dates.ts';
 
 const SITE_URL = 'https://www.sonny.dev';
 

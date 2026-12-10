@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { ROUTES } from '../constants/routes';
-import { isRouteActive } from './is_route_active';
+import { ROUTES } from '#constants/routes.ts';
+import { isRouteActive } from '#lib/is_route_active.ts';
 
 describe('isRouteActive', () => {
 	it('should mark a route active on its own page', () => {

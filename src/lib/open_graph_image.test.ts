@@ -4,7 +4,7 @@ import {
 	postOpenGraphImageName,
 	resolveOpenGraphImagePath,
 	resolvePostOpenGraphImagePath,
-} from './open_graph_image';
+} from '#lib/open_graph_image.ts';
 
 describe('resolveOpenGraphImagePath', () => {
 	it('should keep the given image path when there is one', () => {

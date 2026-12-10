@@ -1,28 +1,28 @@
 ---
-import { projects } from '../../data/projects';
-import { ROUTES } from '../../constants/routes';
-import { formations } from '../../data/formations';
-import { getPublishedPosts } from '../../lib/posts';
-import { experiences } from '../../data/experiences';
-import { localizedUrl } from '../../lib/localized_url';
-import JsonLd from '../../components/seo/json_ld.astro';
-import PageLayout from '../../layouts/page_layout.astro';
-import { buildHomeSchema } from '../../lib/structured_data';
-import PostList from '../../components/posts/post_list.astro';
-import SectionTitle from '../../components/section_title.astro';
-import SectionMoreLink from '../../components/section_more_link.astro';
-import ProjectList from '../../components/projects/project_list.astro';
-import VerticalTimeline from '../../components/timeline/vertical_timeline.astro';
+import { projects } from '#data/projects.ts';
+import { ROUTES } from '#constants/routes.ts';
+import { formations } from '#data/formations.ts';
+import { getPublishedPosts } from '#lib/posts.ts';
+import { experiences } from '#data/experiences.ts';
+import { localizedUrl } from '#lib/localized_url.ts';
+import JsonLd from '#components/seo/json_ld.astro';
+import PageLayout from '#layouts/page_layout.astro';
+import { buildHomeSchema } from '#lib/structured_data.ts';
+import PostList from '#components/posts/post_list.astro';
+import SectionTitle from '#components/section_title.astro';
+import SectionMoreLink from '#components/section_more_link.astro';
+import ProjectList from '#components/projects/project_list.astro';
+import VerticalTimeline from '#components/timeline/vertical_timeline.astro';
 import {
 	LOCALES,
 	resolveLocale,
 	useTranslations,
 	type UiStringKey,
-} from '../../i18n/ui';
+} from '#i18n/ui.ts';
 import {
 	buildExperienceTimelineItems,
 	buildFormationTimelineItems,
-} from '../../lib/timeline_items';
+} from '#lib/timeline_items.ts';
 
 export function getStaticPaths() {
 	return LOCALES.map((locale) => ({ params: { locale } }));

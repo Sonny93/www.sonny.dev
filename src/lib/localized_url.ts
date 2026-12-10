@@ -1,7 +1,7 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 
-import type { RoutePath } from '../constants/routes';
-import { LOCALES, type Locale } from '../i18n/ui';
+import type { RoutePath } from '#constants/routes.ts';
+import { LOCALES, type Locale } from '#i18n/ui.ts';
 
 const LOCALE_PREFIX_PATTERN = new RegExp(`^/(?:${LOCALES.join('|')})(?=/|$)`);
 const TRAILING_SLASH_PATTERN = /\/$/;

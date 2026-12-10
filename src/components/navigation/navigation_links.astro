@@ -1,12 +1,12 @@
 ---
-import { localizedUrl } from '../../lib/localized_url';
-import { isRouteActive } from '../../lib/is_route_active';
-import { ROUTES, type RoutePath } from '../../constants/routes';
+import { localizedUrl } from '#lib/localized_url.ts';
+import { isRouteActive } from '#lib/is_route_active.ts';
+import { ROUTES, type RoutePath } from '#constants/routes.ts';
 import {
 	resolveLocale,
 	useTranslations,
 	type UiStringKey,
-} from '../../i18n/ui';
+} from '#i18n/ui.ts';
 
 type NavigationTarget = {
 	labelKey: UiStringKey;

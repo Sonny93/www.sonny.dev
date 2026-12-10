@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_LOCALE, LOCALES, resolveLocale, useTranslations } from './ui';
+import {
+	DEFAULT_LOCALE,
+	LOCALES,
+	resolveLocale,
+	useTranslations,
+} from '#i18n/ui.ts';
 
 describe('resolveLocale', () => {
 	it('should keep a supported locale', () => {

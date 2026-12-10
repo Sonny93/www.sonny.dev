@@ -4,6 +4,10 @@
 	"private": true,
 	"license": "UNLICENSED",
 	"type": "module",
+	"imports": {
+		"#scripts/*": "./scripts/*",
+		"#*": "./src/*"
+	},
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build",

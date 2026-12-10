@@ -1,14 +1,14 @@
 ---
-import '../styles/global.css';
+import '#styles/global.css';
 
 import { ClientRouter } from 'astro:transitions';
 
-import { ROUTES } from '../constants/routes';
-import { SITE_NAME } from '../constants/site';
-import { localizedFileUrl } from '../lib/localized_url';
-import { formatDocumentTitle } from '../lib/format_document_title';
-import { resolveOpenGraphImagePath } from '../lib/open_graph_image';
-import { DEFAULT_LOCALE, LOCALES, resolveLocale, useTranslations } from '../i18n/ui';
+import { ROUTES } from '#constants/routes.ts';
+import { SITE_NAME } from '#constants/site.ts';
+import { localizedFileUrl } from '#lib/localized_url.ts';
+import { formatDocumentTitle } from '#lib/format_document_title.ts';
+import { resolveOpenGraphImagePath } from '#lib/open_graph_image.ts';
+import { DEFAULT_LOCALE, LOCALES, resolveLocale, useTranslations } from '#i18n/ui.ts';
 
 export type OpenGraphType = 'website' | 'article';
 

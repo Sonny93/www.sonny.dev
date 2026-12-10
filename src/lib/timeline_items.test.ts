@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Experience } from '../data/experiences';
-import type { Formation } from '../data/formations';
+import type { Experience } from '#data/experiences.ts';
+import type { Formation } from '#data/formations.ts';
 import {
 	buildExperienceTimelineItems,
 	buildFormationTimelineItems,
-} from './timeline_items';
+} from '#lib/timeline_items.ts';
 
 function buildExperience(overrides: Partial<Experience> = {}): Experience {
 	return {

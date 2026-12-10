@@ -1,9 +1,9 @@
 ---
-import { projects } from '../../../data/projects';
-import PageLayout from '../../../layouts/page_layout.astro';
-import SectionTitle from '../../../components/section_title.astro';
-import ProjectList from '../../../components/projects/project_list.astro';
-import { LOCALES, resolveLocale, useTranslations } from '../../../i18n/ui';
+import { projects } from '#data/projects.ts';
+import PageLayout from '#layouts/page_layout.astro';
+import SectionTitle from '#components/section_title.astro';
+import ProjectList from '#components/projects/project_list.astro';
+import { LOCALES, resolveLocale, useTranslations } from '#i18n/ui.ts';
 
 export function getStaticPaths() {
 	return LOCALES.map((locale) => ({ params: { locale } }));

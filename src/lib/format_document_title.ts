@@ -1,4 +1,4 @@
-import { SITE_NAME } from '../constants/site';
+import { SITE_NAME } from '#constants/site.ts';
 
 const TITLE_SEPARATOR = ' · ';
 

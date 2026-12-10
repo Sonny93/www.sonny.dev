@@ -1,7 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 
-import ArticleMeta from './article_meta.astro';
+import ArticleMeta from '#components/seo/article_meta.astro';
 
 const PUBLISHED_AT = new Date('2024-02-29T00:00:00.000Z');
 

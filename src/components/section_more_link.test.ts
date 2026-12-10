@@ -1,7 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 
-import SectionMoreLink from './section_more_link.astro';
+import SectionMoreLink from '#components/section_more_link.astro';
 
 async function renderMoreLink(props: {
 	href: string;

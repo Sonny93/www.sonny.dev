@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatDocumentTitle } from './format_document_title';
+import { formatDocumentTitle } from '#lib/format_document_title.ts';
 
 describe('formatDocumentTitle', () => {
 	it('should append the site name to a page title', () => {
