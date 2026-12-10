@@ -24,10 +24,14 @@ async function screenshotProject(
 	browser: Browser,
 	project: Project
 ): Promise<void> {
-	if (!project.url) {
-		console.warn(
-			`[skip] ${project.name}: no live URL, placeholder will be used`
-		);
+	if (project.hasCustomThumbnail) {
+		console.warn(`[skip] ${project.name}: custom thumbnail, kept as is`);
+		return;
+	}
+
+	const screenshotUrl = project.url ?? project.documentationUrl;
+	if (!screenshotUrl) {
+		console.warn(`[skip] ${project.name}: no URL, placeholder will be used`);
 		return;
 	}
 
@@ -37,7 +41,7 @@ async function screenshotProject(
 	});
 
 	try {
-		const response = await page.goto(project.url, {
+		const response = await page.goto(screenshotUrl, {
 			waitUntil: 'networkidle',
 			timeout: NAVIGATION_TIMEOUT_MS,
 		});
