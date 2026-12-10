@@ -1,6 +1,6 @@
-import type { Locale } from '../i18n/ui';
 import { SITE_NAME } from '../constants/site';
 import { socialLinks } from '../constants/socials';
+import type { Locale } from '../i18n/ui';
 
 export type JsonLdSchema = Readonly<Record<string, unknown>>;
 

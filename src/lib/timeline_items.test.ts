@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Formation } from '../data/formations';
 import type { Experience } from '../data/experiences';
+import type { Formation } from '../data/formations';
 import {
 	buildExperienceTimelineItems,
 	buildFormationTimelineItems,

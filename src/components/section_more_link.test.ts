@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { describe, expect, it } from 'vitest';
 
 import SectionMoreLink from './section_more_link.astro';
 

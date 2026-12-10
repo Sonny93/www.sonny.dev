@@ -2,10 +2,10 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 
 import { ROUTES } from '../../constants/routes';
-import { getPublishedPosts } from '../../lib/posts';
-import { localizedUrl } from '../../lib/localized_url';
-import { formatDocumentTitle } from '../../lib/format_document_title';
 import { LOCALES, resolveLocale, useTranslations } from '../../i18n/ui';
+import { formatDocumentTitle } from '../../lib/format_document_title';
+import { localizedUrl } from '../../lib/localized_url';
+import { getPublishedPosts } from '../../lib/posts';
 
 export function getStaticPaths() {
 	return LOCALES.map((locale) => ({ params: { locale } }));

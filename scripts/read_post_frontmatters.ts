@@ -1,7 +1,7 @@
-import { parse } from 'yaml';
 import { z } from 'astro/zod';
-import { join } from 'node:path';
 import { readdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { parse } from 'yaml';
 
 const POSTS_DIRECTORY = 'src/content/posts';
 const MARKDOWN_EXTENSION = '.md';

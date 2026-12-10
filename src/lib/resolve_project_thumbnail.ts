@@ -1,5 +1,5 @@
-import path from 'node:path';
 import { existsSync } from 'node:fs';
+import path from 'node:path';
 
 const PROJECTS_THUMBNAIL_DIRECTORY = path.join(
 	process.cwd(),

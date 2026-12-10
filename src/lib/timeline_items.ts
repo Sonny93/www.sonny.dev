@@ -1,9 +1,9 @@
+import type { VerticalTimelineItem } from '../components/timeline/vertical_timeline_item';
+import type { Experience } from '../data/experiences';
+import type { Formation } from '../data/formations';
 import type { Locale } from '../i18n/ui';
 import { escapeHtml } from './escape_html';
 import { formatPeriod } from './format_period';
-import type { Formation } from '../data/formations';
-import type { Experience } from '../data/experiences';
-import type { VerticalTimelineItem } from '../components/timeline/vertical_timeline_item';
 
 function buildExperienceMetaHtml(
 	experience: Experience,

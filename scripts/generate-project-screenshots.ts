@@ -1,8 +1,8 @@
-import sharp from 'sharp';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium, type Browser } from 'playwright';
+import sharp from 'sharp';
 
 import { projects, type Project } from '../src/data/projects.ts';
 
