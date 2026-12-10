@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      increment:
+        description: Version increment
+        type: choice
+        options: [patch, minor, major]
+        required: true
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: checks
+    permissions:
+      contents: write
+    uses: minimalstuff/tooling/.github/workflows/release.yml@d181376184823bf5043059ef4f9f3f17f8e98ef0 # v0.13.0
+    with:
+      increment: ${{ inputs.increment }}
+      node-version-file: .mise.toml
+      tag-prefix: ""
+      commit-message: "chore: release v${version}"
+    secrets:
+      release-deploy-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
+
+  # A release created with GITHUB_TOKEN triggers no workflow, so the deployment is started here.
+  deploy:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Deploy the released version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG"

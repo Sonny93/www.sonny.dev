@@ -8,7 +8,7 @@ Personal portfolio and blog, built with Astro.
 
 ## Changelog
 
-- A change visitors notice adds a line in plain language under `## [Unreleased]` in `CHANGELOG.md`, in the same commit; refactors, tests and tooling add none. An empty section makes `pnpm release` fail.
+- A change visitors notice adds a line in plain language under `## [Unreleased]` in `CHANGELOG.md`, in the same commit; refactors, tests and tooling add none. An empty section makes the Release workflow fail.
 
 ## Gotchas
 

@@ -23,7 +23,7 @@
 		"test:watch": "vitest",
 		"check": "pnpm run sync && pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run test",
 		"knip": "knip",
-		"release": "release-it --only-version",
+		"release": "release-it",
 		"screenshots:install-browser": "playwright install --with-deps chromium",
 		"screenshots:generate": "node scripts/generate-project-screenshots.ts",
 		"og:generate": "node scripts/generate-og-images.ts"
@@ -54,5 +54,6 @@
 	},
 	"volta": {
 		"node": "26.14.0"
-	}
+	},
+	"packageManager": "pnpm@11.0.9"
 }

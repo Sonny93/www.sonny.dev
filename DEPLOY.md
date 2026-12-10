@@ -9,16 +9,15 @@ Describe what visitors will notice under `## [Unreleased]` in the
 [changelog](CHANGELOG.md), ideally in the same commit as the change. The release
 fails when that section is empty.
 
-Then, from an up-to-date `main` with no uncommitted change:
+Once it is on `main`, start the [release workflow](.github/workflows/release.yml)
+with `patch`, `minor` or `major`:
 
 ```bash
-pnpm release
+gh workflow run release.yml -f increment=<increment>
 ```
 
-It runs the checks, asks for the version, dates the changelog section, tags,
-pushes and creates a GitHub release with that section as its notes. Publishing that release starts the deployment.
-Without a `GITHUB_TOKEN` environment variable, it opens the release form in the
-browser instead: publish it there.
+It runs the checks, dates the changelog section, tags, creates a GitHub release
+with that section as its notes, then starts the deployment.
 
 ## Deploy without a release
 
@@ -30,6 +29,18 @@ To deploy `main` at any other time:
 ```bash
 gh workflow run deploy.yml
 ```
+
+## Set up releases
+
+Needed once, in the repository settings:
+
+1. **Environments**: create `release`, restricted to the `main` branch.
+2. Generate a key with `ssh-keygen -t ed25519 -N "" -f release_deploy_key`.
+3. **Deploy keys**: add `release_deploy_key.pub` with write access.
+4. In the `release` environment, add the secret `RELEASE_DEPLOY_KEY` with the
+   content of `release_deploy_key`, then delete both files.
+5. **Rules > Rulesets**: restrict the creation, update and deletion of all tags,
+   with deploy keys as the only bypass.
 
 ## Set up GitHub Pages
 

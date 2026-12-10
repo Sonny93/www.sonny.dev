@@ -4,8 +4,8 @@ dev:
 build:
 	@pnpm run build
 
-release:
-	@npx release-it
+release increment:
+	@gh workflow run release.yml -f increment={{increment}}
 
 format:
 	@pnpm run format
