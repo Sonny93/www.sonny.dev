@@ -5,14 +5,18 @@ site and publishes it. A failing check stops the deployment.
 
 ## Publish a new version
 
-From an up-to-date `main` with no uncommitted change:
+Describe what visitors will notice under `## [Unreleased]` in the
+[changelog](CHANGELOG.md), ideally in the same commit as the change. The release
+fails when that section is empty.
+
+Then, from an up-to-date `main` with no uncommitted change:
 
 ```bash
 pnpm release
 ```
 
-It runs the checks, asks for the version, updates the changelog, tags, pushes
-and creates a GitHub release. Publishing that release starts the deployment.
+It runs the checks, asks for the version, dates the changelog section, tags,
+pushes and creates a GitHub release with that section as its notes. Publishing that release starts the deployment.
 Without a `GITHUB_TOKEN` environment variable, it opens the release form in the
 browser instead: publish it there.
 
