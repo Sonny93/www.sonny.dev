@@ -32,7 +32,7 @@ to `www.sonny.dev` since that is the configured custom domain):
 
 ## What the workflow does
 
-- **check**: installs pnpm 11 + Node 24 (pinned in `.mise.toml`) and runs
+- **check**: installs pnpm 11 + Node 26 (pinned in `.mise.toml`) and runs
   `pnpm run check` — lint, formatting, typecheck and tests. The next job waits
   on it, so a red suite never reaches production.
 - **build**: `withastro/action@v6` runs `pnpm run build`, then uploads `dist/`
